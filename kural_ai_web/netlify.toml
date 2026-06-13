@@ -1,0 +1,16 @@
+[build]
+  # Netlify uses standard build commands
+  # To build a flutter web app, we typically need flutter installed in the build environment.
+  # Netlify doesn't have Flutter natively, so a community build plugin or a pre-build step is needed.
+  # Using an external script or a docker image is common. We will configure for standard flutter web output.
+  command = "flutter build web --release"
+  publish = "build/web"
+
+[build.environment]
+  FLUTTER_VERSION = "3.19.0"
+
+[[redirects]]
+  # This routing handles single-page applications (like Flutter's GoRouter)
+  from = "/*"
+  to = "/index.html"
+  status = 200
